@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>登录 · 盐田晒卤结晶台</title>
+    <link rel="stylesheet" href="/assets/app.css" />
+  </head>
+  <body data-sb-page="login">
+    <div class="sb-login-wrap">
+      <div class="sb-login-card">
+        <h1>盐田晒卤结晶台</h1>
+        <p class="sb-subtitle">盐业晒卤结晶与堆坨发运 · 工作台登录</p>
+        <div id="sb-login-alert" class="sb-alert sb-hidden"></div>
+        <form id="sb-login-form" class="sb-form">
+          <div class="sb-field">
+            <label for="username">账号</label>
+            <input id="username" name="username" value="salter" required />
+          </div>
+          <div class="sb-field">
+            <label for="password">口令</label>
+            <input id="password" name="password" type="password" value="brine-demo" required />
+          </div>
+          <button type="submit" class="sb-btn">进入控制台</button>
+        </form>
+        <p class="sb-footnote">写权限 salter / brine-demo；只读 viewer / brine-demo</p>
+      </div>
+    </div>
+    <script src="/assets/app.js"></script>
+  </body>
+</html>

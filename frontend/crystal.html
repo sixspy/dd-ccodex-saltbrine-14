@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>结晶分级 · 盐田晒卤结晶台</title>
+    <link rel="stylesheet" href="/assets/app.css" />
+  </head>
+  <body data-sb-page="crystal">
+    <div id="sb-topbar-mount"></div>
+    <main class="sb-main">
+      <h1 class="sb-page-title">结晶出盐分级证</h1>
+      <p class="sb-subtitle">正式分级证须绑定已封存卤度快照；未合格证禁止堆坨与发运。</p>
+      <div id="sb-crystal-alert" class="sb-alert sb-hidden"></div>
+      <div class="sb-table-wrap">
+        <table class="sb-table">
+          <thead>
+            <tr>
+              <th>证号</th>
+              <th>封存号</th>
+              <th>等级</th>
+              <th>净重</th>
+              <th>状态</th>
+            </tr>
+          </thead>
+          <tbody id="sb-cert-tbody"></tbody>
+        </table>
+      </div>
+      <form id="sb-grade-form" class="sb-form" style="margin-top:1.25rem">
+        <h3 style="margin:0;color:var(--sb-ocean)">签发正式分级证</h3>
+        <div class="sb-field"><label>封存快照ID</label><input name="brine_seal_id" type="number" required /></div>
+        <div class="sb-field">
+          <label>盐品等级</label>
+          <select name="grade_class">
+            <option>优级</option>
+            <option>一级</option>
+            <option>工业盐</option>
+            <option>副产盐</option>
+          </select>
+        </div>
+        <div class="sb-field"><label>净重吨</label><input name="net_ton" type="number" step="0.1" required /></div>
+        <div class="sb-field"><label>水分比例</label><input name="moisture_pct" type="number" step="0.01" required /></div>
+        <button type="submit" class="sb-btn">签发</button>
+      </form>
+    </main>
+    <script src="/assets/app.js"></script>
+  </body>
+</html>

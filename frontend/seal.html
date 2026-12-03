@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>卤度封存 · 盐田晒卤结晶台</title>
+    <link rel="stylesheet" href="/assets/app.css" />
+  </head>
+  <body data-sb-page="seal">
+    <div id="sb-topbar-mount"></div>
+    <main class="sb-main">
+      <h1 class="sb-page-title">卤度快照封存</h1>
+      <p class="sb-subtitle"><span class="sb-badge sb-badge-warn">不变量</span> 未封存卤度快照禁止出正式分级证。</p>
+      <div id="sb-seal-alert" class="sb-alert sb-hidden"></div>
+      <h2 style="font-size:1.05rem;color:var(--sb-ocean)">已封存</h2>
+      <div class="sb-table-wrap">
+        <table class="sb-table">
+          <thead>
+            <tr>
+              <th>封存号</th>
+              <th>池</th>
+              <th>封存卤度</th>
+              <th>见证人</th>
+              <th>状态</th>
+            </tr>
+          </thead>
+          <tbody id="sb-seal-tbody"></tbody>
+        </table>
+      </div>
+      <h2 style="font-size:1.05rem;color:var(--sb-ocean);margin-top:1.5rem">待封存采集</h2>
+      <div class="sb-table-wrap">
+        <table class="sb-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>池</th>
+              <th>卤度</th>
+              <th>采样时间</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="sb-unsealed-tbody"></tbody>
+        </table>
+      </div>
+    </main>
+    <script src="/assets/app.js"></script>
+  </body>
+</html>

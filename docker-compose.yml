@@ -1,0 +1,14 @@
+services:
+  saltbrine:
+    build: .
+    ports:
+      - "13124:13140"
+    environment:
+      SALTBRINE_DB: /data/saltbrine.db
+      SALTBRINE_PORT: "13140"
+    volumes:
+      - saltbrine_data:/data
+    restart: unless-stopped
+
+volumes:
+  saltbrine_data:

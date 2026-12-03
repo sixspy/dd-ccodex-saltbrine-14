@@ -1,0 +1,107 @@
+{
+  "operators": [
+    {
+      "username": "salter",
+      "password_hash": "sha256:5fb7369dada62ded7dab77972a57cf852f6b8514c63b1bc9e325d4474df5a9d3",
+      "role": "writer",
+      "display_name": "晒盐员·韩潮"
+    },
+    {
+      "username": "viewer",
+      "password_hash": "sha256:5fb7369dada62ded7dab77972a57cf852f6b8514c63b1bc9e325d4474df5a9d3",
+      "role": "viewer",
+      "display_name": "值班观摩·陆望"
+    }
+  ],
+  "tide_ledgers": [
+    {
+      "pond_code": "NC-A1",
+      "tide_date": "2025-11-28",
+      "inflow_cubic": 1280.5,
+      "salinity_start": 2.1,
+      "salinity_end": 3.4,
+      "recorder": "晒盐员·韩潮",
+      "note": "东南风纳潮",
+      "created_at": "2025-11-28T06:12:00Z"
+    },
+    {
+      "pond_code": "NC-A2",
+      "tide_date": "2025-11-29",
+      "inflow_cubic": 980.0,
+      "salinity_start": 2.0,
+      "salinity_end": 3.1,
+      "recorder": "晒盐员·韩潮",
+      "note": "",
+      "created_at": "2025-11-29T05:40:00Z"
+    }
+  ],
+  "evap_readings": [
+    {
+      "pool_code": "ZF-B3",
+      "sampled_at": "2025-11-30T14:20:00Z",
+      "brix_value": 19.2,
+      "surface_temp_c": 31.5,
+      "humidity_pct": 52.0,
+      "refract_source": "manual",
+      "operator_name": "晒盐员·韩潮",
+      "tide_ledger_id": 1,
+      "humidity_source": "manual"
+    },
+    {
+      "pool_code": "ZF-B4",
+      "sampled_at": "2025-12-01T11:05:00Z",
+      "brix_value": 17.4,
+      "surface_temp_c": 29.0,
+      "humidity_pct": null,
+      "refract_source": "manual",
+      "operator_name": "晒盐员·韩潮",
+      "tide_ledger_id": 2,
+      "humidity_source": "manual"
+    }
+  ],
+  "brine_seals": [
+    {
+      "seal_code": "SEAL-DEMO01",
+      "evap_reading_id": 1,
+      "sealed_at": "2025-11-30T16:00:00Z",
+      "sealed_brix": 19.2,
+      "witness": "质检·周岚",
+      "status": "sealed"
+    }
+  ],
+  "crystal_grades": [
+    {
+      "cert_code": "CERT-DEMO01",
+      "brine_seal_id": 1,
+      "grade_class": "一级",
+      "net_ton": 42.5,
+      "moisture_pct": 0.22,
+      "issued_at": "2025-12-01T09:30:00Z",
+      "issuer": "晒盐员·韩潮",
+      "qualified": true,
+      "voided": false
+    }
+  ],
+  "salt_mounds": [
+    {
+      "mound_code": "MOUND-DEMO01",
+      "yard_slot": "YK-东垛-07",
+      "grade_cert_id": 1,
+      "stacked_ton": 42.5,
+      "remain_ton": 36.0,
+      "stacked_at": "2025-12-01T15:00:00Z",
+      "stacker": "晒盐员·韩潮"
+    }
+  ],
+  "shipments": [
+    {
+      "ship_code": "SHIP-DEMO01",
+      "mound_id": 1,
+      "grade_cert_id": 1,
+      "ship_ton": 6.5,
+      "consignee": "渤化物流",
+      "shipped_at": "2025-12-02T08:20:00Z",
+      "dispatcher": "晒盐员·韩潮"
+    }
+  ]
+}

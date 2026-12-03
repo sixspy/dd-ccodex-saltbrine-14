@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>总览 · 盐田晒卤结晶台</title>
+    <link rel="stylesheet" href="/assets/app.css" />
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  </head>
+  <body data-sb-page="index">
+    <div id="sb-topbar-mount"></div>
+    <main class="sb-main">
+      <h1 class="sb-page-title" id="sb-meta-name">盐田晒卤结晶台</h1>
+      <p class="sb-subtitle">海岸滩涂晒卤全链路控制台：从纳潮到发运扣坨余盐。</p>
+      <div id="sb-global-alert" class="sb-alert sb-hidden"></div>
+      <p class="sb-chain" id="sb-meta-chain"></p>
+      <div class="sb-grid">
+        <article class="sb-card">
+          <h3>纳潮池区</h3>
+          <p class="sb-stat" id="sb-stat-ponds">0</p>
+          <p class="sb-footnote">已登记池账的纳潮区段数</p>
+        </article>
+        <article class="sb-card">
+          <h3>待封存卤度</h3>
+          <p class="sb-stat" id="sb-stat-unsealed">0</p>
+          <p class="sb-footnote">未封存快照的蒸发采集条数</p>
+        </article>
+        <article class="sb-card">
+          <h3>堆场垛位</h3>
+          <p class="sb-stat" id="sb-stat-yards">0</p>
+        </article>
+        <article class="sb-card">
+          <h3>近期发运</h3>
+          <p class="sb-stat" id="sb-stat-ships">0</p>
+        </article>
+      </div>
+      <h2 style="font-size:1.1rem;color:var(--sb-ocean)">最近发运</h2>
+      <div class="sb-table-wrap">
+        <table class="sb-table">
+          <thead>
+            <tr>
+              <th>发运单号</th>
+              <th>收货方</th>
+              <th>吨数</th>
+              <th>时间</th>
+            </tr>
+          </thead>
+          <tbody id="sb-ship-tbody"></tbody>
+        </table>
+      </div>
+    </main>
+    <script src="/assets/app.js"></script>
+  </body>
+</html>
