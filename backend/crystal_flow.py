@@ -5,7 +5,7 @@ import secrets
 from typing import Any, Dict, List, Optional
 
 from backend.identity import OperatorProfile
-from backend.policy import BrinePolicy, PolicyViolation
+from backend.policy import DUAL_SHADOW_TOLERANCE_TON, BrinePolicy, PolicyViolation
 from backend.bindings import StoreBindingMixin
 from backend.store import SaltbrineStore
 
@@ -119,3 +119,25 @@ class CrystalGradeFlow(StoreBindingMixin):
         self.store.execute("UPDATE sb_crystal_grade SET voided=1, qualified=0 WHERE id=?", (cert_id,))
         self.store.audit("void_cert", "crystal_grade", cert_id, actor.username, {"reason": reason})
         return self.get_cert(cert_id) or {}
+
+    def dual_shadow_lamp_audit(self, limit: int = 60) -> List[Dict[str, Any]]:
+        """只核双影是否误抬合格灯；本枪不改证态（只读，绝不动 qualified/voided）。"""
+        rows = self.store.fetch_all(
+            """
+            SELECT g.id AS cert_id, g.cert_code, g.qualified, g.voided,
+                   m.id AS mound_id, m.mound_code, m.stacked_ton, m.remain_ton, m.scale_state,
+                   COALESCE((
+                       SELECT SUM(s.ship_ton) FROM sb_shipment s WHERE s.mound_id=m.id
+                   ), 0) AS shipped_ton
+            FROM sb_crystal_grade g
+            JOIN sb_salt_mound m ON m.grade_cert_id=g.id
+            WHERE g.voided=0
+            ORDER BY g.id DESC LIMIT ?
+            """,
+            (limit,),
+        )
+        for row in rows:
+            drift = round(row["stacked_ton"] - row["remain_ton"] - row["shipped_ton"], 6)
+            row["shadow_drift_ton"] = drift
+            row["lamp_misraised"] = bool(row["qualified"]) and abs(drift) > DUAL_SHADOW_TOLERANCE_TON
+        return rows

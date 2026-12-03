@@ -381,6 +381,9 @@
       { key: "cert_code" },
       { key: "stacked_ton", format: formatTon },
       { key: "remain_ton", format: formatTon },
+      { key: "dual_shadow_ok", format: function (v, row) {
+          return v ? "已校准" : "停秤待修（差 " + (row.shadow_drift_ton || 0) + " 吨）";
+        } },
     ]);
     const form = document.getElementById("sb-mound-form");
     const user = getUser();
@@ -414,9 +417,17 @@
       { key: "ship_code" },
       { key: "mound_code" },
       { key: "ship_ton", format: formatTon },
+      { key: "remain_after", format: formatTon },
       { key: "consignee" },
       { key: "shipped_at" },
+      { key: "dual_shadow_ok", format: function (v) {
+          return v ? "一致" : "停秤待修";
+        } },
     ]);
+    // 木尺与廊柱刻度差超半斤：同窗亮停秤告警，不得假绿
+    if ((ships.items || []).some(function (it) { return it.dual_shadow_ok === false; })) {
+      showAlert("sb-ship-alert", "木尺与廊柱刻度差超半斤：已停秤报修，校准复秤前禁止出库", true);
+    }
     const form = document.getElementById("sb-ship-form");
     const user = getUser();
     if (form && user.role === "writer") {

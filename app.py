@@ -290,6 +290,11 @@ def crystal_list(qualified_only: bool = False, _: SessionTicket = Depends(requir
     return {"items": crystal_flow.list_certs(only_qualified=qualified_only)}
 
 
+@app.get("/api/crystal/lamp-audit")
+def crystal_lamp_audit(_: SessionTicket = Depends(require_reader)):
+    return {"items": crystal_flow.dual_shadow_lamp_audit()}
+
+
 @app.post("/api/crystal/issue")
 def crystal_issue(body: GradeBody, ticket: SessionTicket = Depends(require_writer)):
     try:
@@ -313,6 +318,22 @@ def mound_list(_: SessionTicket = Depends(require_reader)):
 @app.get("/api/mound/yards")
 def mound_yards(_: SessionTicket = Depends(require_reader)):
     return {"items": mound_flow.yard_inventory()}
+
+
+@app.get("/api/mound/{mound_id}/shadow")
+def mound_shadow(mound_id: int, _: SessionTicket = Depends(require_reader)):
+    try:
+        return {"item": mound_flow.dual_shadow_report(mound_id)}
+    except PolicyViolation as e:
+        raise policy_to_http(e) from e
+
+
+@app.post("/api/mound/{mound_id}/calibrate")
+def mound_calibrate(mound_id: int, ticket: SessionTicket = Depends(require_writer)):
+    try:
+        return {"item": mound_flow.calibrate_dual_shadow(ticket.operator, mound_id)}
+    except PolicyViolation as e:
+        raise policy_to_http(e) from e
 
 
 @app.post("/api/mound/stack")

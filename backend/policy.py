@@ -9,6 +9,8 @@ from backend.store import SaltbrineStore
 GRADE_MOISTURE_CAP = 0.35
 MIN_BRIX_FOR_SEAL = 18.0
 MIN_STACK_TON = 0.5
+# 半斤 = 0.25 kg = 0.00025 吨 —— 堆坨木尺与出库廊吊秤双影的唯一容差口径
+DUAL_SHADOW_TOLERANCE_TON = 0.00025
 
 
 class PolicyViolation(Exception):

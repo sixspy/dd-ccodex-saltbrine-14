@@ -10,7 +10,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
-_SCHEMA_VERSION = 3
+_SCHEMA_VERSION = 4
 _THREAD_LOCAL = threading.local()
 
 DEFAULT_DB_ENV = "SALTBRINE_DB"
@@ -198,6 +198,34 @@ class SaltbrineStore:
                 );
                 """
             )
+        if from_ver < 4:
+            ship_cols = [r[1] for r in conn.execute("PRAGMA table_info(sb_shipment)").fetchall()]
+            if "remain_after" not in ship_cols:
+                conn.execute("ALTER TABLE sb_shipment ADD COLUMN remain_after REAL")
+                conn.execute(
+                    "ALTER TABLE sb_shipment ADD COLUMN shadow_tag TEXT NOT NULL DEFAULT 'legacy'"
+                )
+                # 历史发运单回填同源刻度：落笔时点的木尺读数（入库吨 − 累计出库）
+                conn.execute(
+                    """
+                    UPDATE sb_shipment SET remain_after = (
+                        SELECT ROUND(m.stacked_ton - COALESCE((
+                            SELECT SUM(s2.ship_ton) FROM sb_shipment s2
+                            WHERE s2.mound_id = sb_shipment.mound_id
+                              AND s2.id <= sb_shipment.id
+                        ), 0), 4)
+                        FROM sb_salt_mound m WHERE m.id = sb_shipment.mound_id
+                    ) WHERE remain_after IS NULL
+                    """
+                )
+            mound_cols = [r[1] for r in conn.execute("PRAGMA table_info(sb_salt_mound)").fetchall()]
+            if "scale_state" not in mound_cols:
+                conn.execute(
+                    "ALTER TABLE sb_salt_mound ADD COLUMN scale_state TEXT NOT NULL DEFAULT 'calibrated'"
+                )
+                conn.execute(
+                    "ALTER TABLE sb_salt_mound ADD COLUMN scale_note TEXT NOT NULL DEFAULT ''"
+                )
         conn.execute(
             "INSERT OR REPLACE INTO sb_meta(key, value) VALUES('schema_version', ?)",
             (str(_SCHEMA_VERSION),),
@@ -249,6 +277,19 @@ class SaltbrineStore:
             counts["salt_mounds"] = mound_count
             ship_count = self._seed_ship(conn, payload.get("shipments", []))
             counts["shipments"] = ship_count
+            # 种子发运单同为历史账：回填同源刻度（落笔时点木尺读数）
+            conn.execute(
+                """
+                UPDATE sb_shipment SET remain_after = (
+                    SELECT ROUND(m.stacked_ton - COALESCE((
+                        SELECT SUM(s2.ship_ton) FROM sb_shipment s2
+                        WHERE s2.mound_id = sb_shipment.mound_id
+                          AND s2.id <= sb_shipment.id
+                    ), 0), 4)
+                    FROM sb_salt_mound m WHERE m.id = sb_shipment.mound_id
+                ) WHERE remain_after IS NULL
+                """
+            )
         return counts
 
     def _seed_operators(self, conn: sqlite3.Connection, rows: Iterable[Dict]) -> int:
